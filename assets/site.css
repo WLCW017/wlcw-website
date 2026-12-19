@@ -13,3 +13,7 @@ footer{background:#2e3e4b;color:#d5e3ec;background-image:radial-gradient(circle,
 footer a{color:#fff}
 footer nav a{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
 footer nav a:hover{background:#38b2e6;color:#06202e}
+
+.navlinks a{white-space:nowrap}
+@media(max-width:430px){.nav .wrap{gap:6px;padding-left:12px;padding-right:12px}.navlinks{gap:0}.navlinks a{font-size:13px;padding:8px 6px}.navlinks .btn{min-height:40px;padding:0 12px;font-size:13px}}
+@media(max-width:360px){.navlinks a:not(.btn):not([aria-current]){padding:8px 4px;font-size:12px}}
