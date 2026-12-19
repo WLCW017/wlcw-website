@@ -1,0 +1,15 @@
+/* Shared look for every WLCW page: round logo nav, pill buttons, steel footer with dot grid.
+   Loaded after each page's own styles so it only refines nav, buttons and footer. */
+.nav{background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom:0;box-shadow:0 1px 0 var(--line),0 8px 24px -18px rgba(46,62,75,.5)}
+.nav .links a{color:#2e3e4b}
+.nav .links a:hover,.nav .links a[aria-current]{background:#cbe9f7;color:#2a6fa3}
+@media (prefers-color-scheme:dark){.nav .links a{color:#e6eef3}.nav .links a:hover,.nav .links a[aria-current]{background:#16303f;color:#8fd3f2}}
+:root[data-theme=dark] .nav .links a{color:#e6eef3}
+.nav .links .btn,.nav .links .btn:hover{color:#06202e;background:#38b2e6}
+.btn{box-shadow:0 8px 20px -12px rgba(42,111,163,.9)}
+.btn.ghost{box-shadow:none}
+.btn:focus-visible,a:focus-visible{outline:3px solid #2a6fa3;outline-offset:3px}
+footer{background:#2e3e4b;color:#d5e3ec;background-image:radial-gradient(circle,rgba(56,178,230,.35) 1.6px,transparent 1.8px);background-size:22px 22px}
+footer a{color:#fff}
+footer nav a{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.08)}
+footer nav a:hover{background:#38b2e6;color:#06202e}
