@@ -48,10 +48,10 @@ a{color:inherit}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px);max-width:none}
 .mark{display:flex;align-items:center;gap:10px;text-decoration:none}
 .mark .dots{display:flex}
-.mark .dots i{width:26px;height:26px;border-radius:50%;margin-left:-8px;mix-blend-mode:multiply}
-.mark .dots i:first-child{margin-left:0;background:var(--cyan)}
-.mark .dots i:nth-child(2){background:var(--steel)}
-.mark .dots i:nth-child(3){background:#000;mix-blend-mode:normal;outline:1px solid var(--line)}
+.mark .dots i{width:26px;height:26px;border-radius:50%;margin-left:-7px;box-shadow:0 0 0 2px var(--bg)}
+.mark .dots i:first-child{margin-left:0;background:#237BA8}
+.mark .dots i:nth-child(2){background:var(--cyan)}
+.mark .dots i:nth-child(3){background:var(--steel)}
 .mark b{font-weight:900;font-size:18px;letter-spacing:-.01em}
 .mark span{font-weight:700;font-size:11px;letter-spacing:.3em;display:block;line-height:1;color:var(--soft)}
 .navlinks{display:flex;align-items:center;gap:4px;flex-wrap:nowrap;justify-content:flex-end}
@@ -111,12 +111,11 @@ a{color:inherit}
         <div class="price"><strong id="priceNow">$199</strong><s id="priceWas">$299</s></div>
         <a class="btn join" href="#join">Join RAW Solutions</a>
       </div>
-      <p class="note" id="offerNote"><b>Early-bird price until 31 December.</b> 30-day money-back guarantee. First round starts Monday 11 January 2027.</p>
+      <p class="note" id="offerNote"><b>Early-bird price until midnight Sunday 10 January.</b> 30-day money-back guarantee. First round starts Monday 11 January 2027.</p>
     </div>
     <div class="chain" role="img" aria-label="RAW Solutions logo: three linked circles spelling RAW, with SOLUTIONS underneath">
       <svg id="rawMorph" aria-hidden="true" style="width:100%;max-width:560px;height:auto;display:none;cursor:pointer"></svg>
-      <div class="links3"><i>R</i><i>A</i><i>W</i></div>
-      <div class="word">SOLUTIONS</div>
+      <img class="links3" src="assets/raw-solutions-logo-640.png" alt="" width="640" height="408" style="width:100%;max-width:460px;height:auto">
       <div class="keys"><span>Real food</span><span>Accountability</span><span>Walk &amp; Workout</span></div>
     </div>
   </div>
@@ -130,7 +129,7 @@ a{color:inherit}
 <div class="strip" id="strip">
   <div class="wrap">
     <span>Early bird: start in January for $199 instead of $299.</span>
-    <span class="count" id="countdown">Offer ends 31 December</span>
+    <span class="count" id="countdown">Offer ends midnight 10 January</span>
   </div>
 </div>
 
@@ -442,7 +441,7 @@ details p{padding:0 22px 20px;color:var(--soft)}
   <div class="wrap">
     <h2>Questions<span class="d">?</span></h2>
     <details><summary>When does it start?</summary><p>The first round starts on Monday 11 January 2027. Join before then and your coach will help you get ready.</p></details>
-    <details><summary>How much does it cost?</summary><p>$199 if you join by 31 December, then $299. Your coach can walk you through what's included.</p></details>
+    <details><summary>How much does it cost?</summary><p>$199 if you join by midnight Sunday 10 January, then $299. Your coach can walk you through what's included.</p></details>
     <details><summary>Who is it for?</summary><p>Anyone who wants to lose, maintain or gain weight and feel Healthe, including people on weight-loss medication.</p></details>
     <details><summary>Do I need a gym?</summary><p>No. Walking and short workouts you can do at home are the core. If you love the gym, bring it along.</p></details>
     <details><summary>Do I have to buy products?</summary><p>Real food comes first. To fill the gaps we recommend quality supplements, and our coaches use Nutrilite products, from Amway. <a href="faq.html#products">More on that here</a>.</p></details>
@@ -463,7 +462,7 @@ details p{padding:0 22px 20px;color:var(--soft)}
   <div class="wrap">
     <div>
       <h2>Your 2027 starts here<span class="d">.</span> <span>It's time to start RAW.</span></h2>
-      <p id="finalNote">$199 until 31 December. First round starts 11 January.</p>
+      <p id="finalNote">$199 until midnight Sunday 10 January. First round starts 11 January.</p>
     </div>
     <div class="btns">
       <a class="btn" id="joinBtn" href="index.html#enquire">Join RAW Solutions</a>
@@ -472,7 +471,7 @@ details p{padding:0 22px 20px;color:var(--soft)}
 </section>
 
 <style>
-footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:#d5e3ec}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between}
 footer a{text-decoration:none;font-weight:700}
 .byw{display:flex;align-items:center;gap:10px;font-weight:600!important}
@@ -492,8 +491,8 @@ footer a{text-decoration:none;font-weight:700}
   const JOIN_URL = "index.html#enquire";
   document.getElementById("joinBtn").href = JOIN_URL;
 
-  /* Early-bird: ends 31 Dec 2026, 11:59pm Sydney (AEDT, UTC+11) */
-  const END = Date.UTC(2026, 11, 31, 12, 59, 0);
+  /* Early-bird: ends Sun 10 Jan 2027, 11:59pm Sydney (AEDT, UTC+11) */
+  const END = Date.UTC(2027, 0, 10, 12, 59, 0);
   const now = Date.now();
   const left = END - now;
   const cd = document.getElementById("countdown");
@@ -620,7 +619,7 @@ footer a{text-decoration:none;font-weight:700}
 <script src="assets/morph.js"></script>
 <script>
 (function(){ var m=document.getElementById("rawMorph"); if(!m||!window.playMorph)return;
-  var c=m.closest(".chain"); c.querySelector(".links3").style.display="none"; var w=c.querySelector(".word"); if(w)w.style.display="none";
+  var c=m.closest(".chain"); c.querySelector(".links3").style.display="none"; 
   m.style.display="block"; playMorph(m); })();
 </script>
 </body>
