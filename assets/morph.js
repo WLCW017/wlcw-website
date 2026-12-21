@@ -27,8 +27,7 @@
     svg.innerHTML = "";
     const P = { c: [], l: [], tag };
     const img = (f) => el("image", { href: src + f, x: CX - SIZE / 2, y: CYY - SIZE / 2, width: SIZE, height: SIZE }, svg);
-    [2, 1, 0].forEach((i) => { P.c[i] = el("circle", { cx: CX, cy: CYY, r: R0 }, svg); });
-    P.c[1].style.mixBlendMode = "multiply";
+    [0, 1, 2].forEach((i) => { P.c[i] = el("circle", { cx: CX, cy: CYY, r: R0, stroke: "#fff", "stroke-width": 0 }, svg); });
     P.base = img("logo-base.png");
     P.text = img("logo-text.png");
     P.s1 = img("logo-swoosh1.png");
@@ -41,9 +40,10 @@
     P.c2 = img("logo-swoosh2.png"); P.c2.setAttribute("filter", "url(#cyanSw)");
     ["R", "A", "W"].forEach((ch, i) => {
       const t = el("text", { "text-anchor": "middle", "dominant-baseline": "central", "font-family": "Montserrat, Arial, sans-serif", "font-weight": 900, "font-size": 80 }, svg);
-      t.textContent = ch; t.setAttribute("fill", ["#000", "#fff", CY][i]); P.l[i] = t;
+      t.textContent = ch; t.setAttribute("fill", "#fff"); P.l[i] = t;
     });
-    P.sol = el("text", { x: CX, y: 330, "text-anchor": "middle", "font-family": "Montserrat, Arial, sans-serif", "font-weight": 800, "font-size": 40 }, svg);
+    P.pill = el("rect", { x: CX - 236, y: 296, width: 472, height: 68, rx: 34, fill: "#121212" }, svg);
+    P.sol = el("text", { x: CX, y: 330, "text-anchor": "middle", "font-family": "Montserrat, Arial, sans-serif", "font-weight": 800, "font-size": 34, "dominant-baseline": "central" }, svg);
     P.sol.textContent = "SOLUTIONS";
     if (tag) {
       P.tag = el("text", { x: CX, y: 398, "text-anchor": "middle", "font-family": "Montserrat, Arial, sans-serif", "font-weight": 700, "font-size": 21, fill: ST }, svg);
@@ -55,7 +55,7 @@
   function drawMorph(svg, t) {
     const P = svg.__p || build(svg);
     const ink = svg.dataset.ink || "#000";
-    const xs = [164, 300, 436], fills = [CY, ST, BK];
+    const xs = [164, 300, 436], fills = ["#237BA8", CY, ST];
 
     // 1. the real logo pops in with a small twist (0 - .75s)
     const pin = back(seg(t, 0, .75)), fin = eo(seg(t, 0, .4));
@@ -91,6 +91,7 @@
       c.setAttribute("r", (R * (i === 0 ? 1 : 1)).toFixed(2));
       c.setAttribute("fill", col("#3aaee0", fills[i], spc));
       c.style.opacity = flat;
+      c.setAttribute("stroke-width", (9 * spc).toFixed(2));
       if (spc < .05) c.setAttribute("transform", "translate(" + CX + " " + CYY + ") scale(" + (1 + squash) + " " + (1 - squash) + ") translate(" + -CX + " " + -CYY + ")");
       else c.removeAttribute("transform");
     });
@@ -104,8 +105,10 @@
     });
     // 6. SOLUTIONS tracks in (3.45 - 4.2s)
     const so = eo(seg(t, 3.45, 4.2));
-    P.sol.setAttribute("fill", ink);
+    P.sol.setAttribute("fill", "#fff");
     P.sol.style.opacity = so;
+    P.pill.style.opacity = so;
+    P.pill.setAttribute("transform", "translate(" + CX + " 330) scale(" + mix(.85, 1, so).toFixed(3) + " 1) translate(" + -CX + " -330)");
     P.sol.setAttribute("letter-spacing", mix(34, 14, so).toFixed(1));
     if (P.tag) { const g = eo(seg(t, 4.15, 4.8)); P.tag.style.opacity = g; P.tag.setAttribute("transform", "translate(0 " + mix(12, 0, g) + ")"); }
   }
