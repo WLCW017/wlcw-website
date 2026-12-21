@@ -112,6 +112,7 @@ a{color:inherit}
         <a class="btn join" href="#join">Join RAW Solutions</a>
       </div>
       <p class="note" id="offerNote"><b>Early-bird price until midnight Sunday 10 January.</b> 30-day money-back guarantee. First round starts Monday 11 January 2027.</p>
+      <p class="note" id="backNote"><a href="#welcome-back" style="font-weight:800;color:inherit">Been with us before? Restart for $119 &rarr;</a></p>
     </div>
     <div class="chain" role="img" aria-label="RAW Solutions logo: three linked circles spelling RAW, with SOLUTIONS underneath">
       <svg id="rawMorph" aria-hidden="true" style="width:100%;max-width:560px;height:auto;display:none;cursor:pointer"></svg>
@@ -167,12 +168,39 @@ a{color:inherit}
       <article class="inci"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6.5" width="12.5" height="11" rx="2"/><path d="M15.5 10.5l5-3v9l-5-3z"/></svg></span><h3>Daily videos</h3><p>A short video each day to guide you, one habit at a time.</p></article>
       <article class="inci"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><h3>Walks, talks and events</h3><p>Group walks in person and online every week, plus talks and events through the year.</p></article>
     </div>
-    <div class="back4">
-      <div>
-        <h3>Been with us before? Welcome back.</h3>
-        <p>Same heart, a whole lot more support. Here's what's new for 2027:</p>
-        <ul><li>A new name: RAW Solutions&trade;</li><li>My Progress on your phone</li><li>The HealtheCLUB app</li><li>A brand-new HEALTHeGUIDE</li><li>The RAW Calculator</li><li>Short home workouts</li></ul>
-      </div>
+  </div>
+</section>
+
+<style>
+.back{background:var(--steel);color:#fff;position:relative;overflow:hidden}
+.back .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.back .kick{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:99px;background:var(--cyan);color:#04141d}
+.back h2{color:#fff;margin-top:14px;font-size:clamp(34px,5vw,56px)}
+.back h2 em{font-style:normal;color:var(--cyan)}
+.back p{color:#e3ebf0;margin-top:14px;font-size:clamp(17px,1.6vw,19px);max-width:34em}
+.back ul{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.back li{font-size:14px;font-weight:700;padding:7px 13px;border-radius:99px;background:rgba(255,255,255,.14)}
+.rcard{background:#fff;color:#0b0d0f;border-radius:26px;padding:clamp(24px,3vw,34px);text-align:center;box-shadow:0 24px 50px -24px rgba(0,0,0,.45)}
+.rcard .lbl{font-weight:800;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:#237BA8}
+.rcard .big{font-size:clamp(64px,9vw,88px);font-weight:900;letter-spacing:-.03em;line-height:1;margin-top:8px}
+.rcard s{display:block;color:#4a5560;font-weight:700;font-size:20px;margin-top:6px}
+.rcard .when{font-weight:700;margin-top:12px;color:#0b0d0f}
+.rcard .btn{margin-top:18px;width:100%;justify-content:center}
+@media(max-width:760px){.back .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band back" id="welcome-back">
+  <div class="wrap">
+    <div>
+      <span class="kick">Been with us before?</span>
+      <h2>Welcome back<span class="d">.</span> <em>We've missed you.</em></h2>
+      <p>Thousands of you have walked with us over the years. Whether it's been months or years, come back and see how far we've come. Same heart, a whole lot more support.</p>
+      <ul><li>A new name: RAW Solutions&trade;</li><li>Daily coaching</li><li>My Progress on your phone</li><li>The HealtheCLUB app</li><li>A brand-new HEALTHeGUIDE</li><li>Short home workouts</li></ul>
+    </div>
+    <div class="rcard">
+      <div class="lbl">Restart price</div>
+      <div class="big" id="restartNow">$119</div>
+      <s id="restartWas">$179</s>
+      <p class="when" id="restartNote">Until midnight Sunday 10 January. Everyone starts together on Monday 11 January.</p>
       <a class="btn join" href="#join">Come back</a>
     </div>
   </div>
@@ -475,6 +503,7 @@ details p{padding:0 22px 20px;color:var(--soft)}
     <h2>Questions<span class="d">?</span></h2>
     <details><summary>When does it start?</summary><p>The first round starts on Monday 11 January 2027. Join before then and your coach will help you get ready.</p></details>
     <details><summary>How much does it cost?</summary><p>$199 if you join by midnight Sunday 10 January, then $299. Your coach can walk you through what's included.</p></details>
+    <details><summary>I've done it before. Is there a restart price?</summary><p>Yes. Welcome back! Restart for $119 if you join by midnight Sunday 10 January, then $179. Ask your coach.</p></details>
     <details><summary>Who is it for?</summary><p>Anyone who wants to lose, maintain or gain weight and feel Healthe, including people on weight-loss medication.</p></details>
     <details><summary>Do I need a gym?</summary><p>No. Walking and short workouts you can do at home are the core. If you love the gym, bring it along.</p></details>
     <details><summary>Do I have to buy products?</summary><p>Real food comes first. To fill the gaps we recommend quality supplements, and our coaches use Nutrilite products, from Amway. <a href="faq.html#products">More on that here</a>.</p></details>
@@ -538,6 +567,8 @@ footer a{text-decoration:none;font-weight:700}
     document.getElementById("offerNote").innerHTML = "<b>Next round starting soon.</b> Join now and your coach will get you ready.";
     document.getElementById("finalNote").textContent = "Join now and your coach will be in touch.";
     document.getElementById("strip").remove();
+    var rn=document.getElementById("restartNow"); if(rn){rn.textContent="$179"; document.getElementById("restartWas").remove(); document.getElementById("restartNote").textContent="Everyone starts together, and your coach will get you ready.";}
+    var bn=document.getElementById("backNote"); if(bn) bn.innerHTML='<a href="#welcome-back" style="font-weight:800;color:inherit">Been with us before? Restart for $179 &rarr;</a>';
   }
 
 
