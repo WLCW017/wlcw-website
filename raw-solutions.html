@@ -73,7 +73,7 @@ a{color:inherit}
       <a href="elevate.html">Elevate</a>
       <a class="hide" href="faq.html">FAQ</a>
       <!-- hidden until members join: <a href="https://healthe.wlcw.com.au">Log in</a> -->
-      <a class="btn join" href="#join">Join now</a>
+      <a class="btn join" href="#join">Enquire</a>
     </div>
   </div>
 </nav>
@@ -108,11 +108,10 @@ a{color:inherit}
       <h1>Real food<span class="d">.</span> Real support<span class="d">.</span> <em>Real results.</em></h1>
       <p class="lead">RAW Solutions is 12 weeks of daily coaching built on three principles: Real food, Accountability, Walk and Workout. Choose your goal, and we'll walk it with you, one day at a time.</p>
       <div class="offer">
-        <div class="price"><strong id="priceNow">$199</strong><s id="priceWas">$299</s></div>
-        <a class="btn join" href="#join">Join RAW Solutions</a>
+                <a class="btn join" href="index.html#enquire">Make an enquiry</a>
       </div>
-      <p class="note" id="offerNote"><b>Early-bird price until midnight Sunday 10 January.</b> 30-day money-back guarantee. First round starts Monday 11 January 2027.</p>
-      <p class="note" id="backNote"><a href="#welcome-back" style="font-weight:800;color:inherit">Been with us before? Restart for $119 &rarr;</a></p>
+      <p class="note" id="offerNote"><b>First round starts Monday 11 January 2027.</b> 30-day money-back guarantee.</p>
+      <p class="note" id="backNote"><a href="#welcome-back" style="font-weight:800;color:inherit">Been with us before? Welcome back &rarr;</a></p>
     </div>
     <div class="chain" role="img" aria-label="RAW Solutions logo: three linked circles spelling RAW, with SOLUTIONS underneath">
       <svg id="rawMorph" aria-hidden="true" style="width:100%;max-width:560px;height:auto;display:none;cursor:pointer"></svg>
@@ -129,8 +128,8 @@ a{color:inherit}
 </style>
 <div class="strip" id="strip">
   <div class="wrap">
-    <span>Early bird: start in January for $199 instead of $299.</span>
-    <span class="count" id="countdown">Offer ends midnight 10 January</span>
+    <span>Everyone starts together on Monday 11 January.</span>
+    <a class="count" href="index.html#enquire" style="color:inherit">Make an enquiry &rarr;</a>
   </div>
 </div>
 
@@ -227,10 +226,8 @@ a{color:inherit}
       <ul><li>A new name: RAW Solutions&trade;</li><li>Daily coaching</li><li>My Progress on your phone</li><li>The HealtheCLUB app</li><li>A brand-new RAW GUIDE</li><li>Short home workouts</li></ul>
     </div>
     <div class="rcard">
-      <div class="lbl">Restart price</div>
-      <div class="big" id="restartNow">$119</div>
-      <s id="restartWas">$159</s>
-      <p class="when" id="restartNote">Until midnight Sunday 10 January. Everyone starts together on Monday 11 January.</p>
+      <div class="lbl">Restarting?</div>
+      <p class="when">Make an enquiry and a coach will talk you through coming back. Everyone starts together on Monday 11 January.</p>
       <a class="btn join" href="#join">Come back</a>
     </div>
   </div>
@@ -547,10 +544,10 @@ details p{padding:0 22px 20px;color:var(--soft)}
   <div class="wrap">
     <div>
       <h2>Your 2027 starts here<span class="d">.</span> <span>It's time to start RAW.</span></h2>
-      <p id="finalNote">$199 until midnight Sunday 10 January. First round starts 11 January.</p>
+      <p id="finalNote">First round starts 11 January. Make an enquiry and a coach will be in touch.</p>
     </div>
     <div class="btns">
-      <a class="btn" id="joinBtn" href="index.html#enquire">Join RAW Solutions</a>
+      <a class="btn" id="joinBtn" href="index.html#enquire">Make an enquiry</a>
     </div>
   </div>
 </section>
@@ -575,25 +572,6 @@ footer a{text-decoration:none;font-weight:700}
   /* Change this one line if the sign-up form moves */
   const JOIN_URL = "index.html#enquire";
   document.getElementById("joinBtn").href = JOIN_URL;
-
-  /* Early-bird: ends Sun 10 Jan 2027, 11:59pm Sydney (AEDT, UTC+11) */
-  const END = Date.UTC(2027, 0, 10, 12, 59, 0);
-  const now = Date.now();
-  const left = END - now;
-  const cd = document.getElementById("countdown");
-  if (left > 0) {
-    const days = Math.ceil(left / 86400000);
-    cd.textContent = days <= 1 ? "Last day for $199" : days + " days left at $199";
-  } else {
-    document.getElementById("priceNow").textContent = "$299";
-    document.getElementById("priceWas").remove();
-    document.getElementById("offerNote").innerHTML = "<b>Next round starting soon.</b> Join now and your coach will get you ready.";
-    document.getElementById("finalNote").textContent = "Join now and your coach will be in touch.";
-    document.getElementById("strip").remove();
-    var rn=document.getElementById("restartNow"); if(rn){rn.textContent="$159"; document.getElementById("restartWas").remove(); document.getElementById("restartNote").textContent="Everyone starts together, and your coach will get you ready.";}
-    var bn=document.getElementById("backNote"); if(bn) bn.innerHTML='<a href="#welcome-back" style="font-weight:800;color:inherit">Been with us before? Restart for $159 &rarr;</a>';
-  }
-
 
   /* ===== Member stories now live in ONE place: assets/stories.js (used by the home page and this page) ===== */
   const STORIES = window.WLCW_STORIES || [];
