@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealtheCLUB scoreboard</title>
+<link rel="icon" href="/favicon.ico">
+<meta name="claude:search" content="A coming-soon community scoreboard for a health coaching club, with sample names and numbers. Shows weight lost together as a row of buses, a step challenge around the world, pay-it-forward leaders with a time switch, milestone clubs, on-time check-ins by team and this week's wins. A super coach switches between their own team, the super coaches under them, their whole team and everyone. Phone-first stats dashboard and leaderboard.">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--frame:#334452;--steel:#496175;--cyan:#38B2E6;--sky:#B8D4DA;--pale:#E3EEF0;--line:#DBDFE3;--ink:#334452;--mute:#616061;--green:#308484;--blue:#237BA8;--yel:#E8BC20;--purple:#76479C;--orange:#EB7D34}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.5 Montserrat,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.5px;margin:0;line-height:1}
+.soon{position:sticky;top:0;z-index:2;background:var(--yel);color:#000;text-align:center;font-weight:700;font-size:14px;padding:8px 16px}
+.top{background:var(--frame);color:#fff}
+.in{max-width:1080px;margin:auto;padding:18px 16px}
+header{display:flex;gap:12px;align-items:center}
+header img{width:56px;height:56px;background:#fff;border-radius:50%;padding:4px}
+h1{font-size:42px}header p{margin:2px 0 0;font-size:14px;color:var(--sky)}
+.hero{text-align:center;padding:26px 0 10px}
+.hero .n{font-size:clamp(84px,24vw,150px);line-height:.9}
+.hero p{margin:4px 0;font-weight:600}
+.bus{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 1%;max-width:640px;margin:18px auto 0}
+.bus svg{width:13.4%;display:block}
+[hidden]{display:none!important}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:16px}@media(min-width:640px){nav{grid-template-columns:repeat(4,1fr)}}
+nav button,#back{min-height:46px;border:1px solid var(--sky);border-radius:10px;background:none;color:#fff;font:21px "Bebas Neue",Impact,sans-serif;letter-spacing:.5px;cursor:pointer}
+nav button[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--ink)}
+#back{border:0;padding:8px 0 0;color:var(--sky);font-size:20px}
+#cards{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.sc{text-align:left;border:0;background:var(--pale);border-radius:14px;padding:14px;color:var(--ink);font:14px/1.3 Montserrat,Arial,sans-serif;cursor:pointer}
+.sc b{font:28px/1 "Bebas Neue",Impact,sans-serif;display:flex;justify-content:space-between}.sc b span{font-size:20px;color:var(--blue)}
+.sc div{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.sc i{font:26px/1 "Bebas Neue",Impact,sans-serif;display:block}
+.top button:focus-visible{outline-color:var(--yel)}
+.hero small{display:block;color:var(--sky);font-size:14px;margin-top:8px}
+#app{columns:1;column-gap:32px;padding-top:4px}
+@media(min-width:860px){#app{columns:2}}
+section{break-inside:avoid;padding:18px 0 10px}
+h2{font-size:26px;color:#fff;background:var(--cyan);display:inline-block;padding:5px 12px 3px;border-radius:7px;margin-bottom:10px}
+p{margin:0 0 10px}.s{font-size:14px;color:var(--mute)}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.t{background:var(--pale);border-radius:14px;padding:12px}
+.t .n{font-size:38px}.t small{display:block;font-size:14px;color:var(--mute);line-height:1.3}
+.bar{height:18px;background:var(--pale);border-radius:9px;overflow:hidden;margin:6px 0}.bar i{display:block;height:100%;border-radius:9px;background:var(--cyan)}
+.two{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+ol,ul{list-style:none;margin:0 0 10px;padding:0}
+.lb li{display:grid;grid-template-columns:30px 1fr auto;gap:8px;align-items:center;min-height:46px;border-bottom:1px solid var(--line);font-weight:600}
+.lb .n{font-size:26px}.lb li>.n:first-child{color:var(--steel)}
+.lb li.one>.n:first-child{background:var(--yel);color:#000;border-radius:50%;width:30px;height:30px;display:grid;place-items:center;font-size:20px;padding-top:2px}
+.lb li.me{background:var(--pale);border-radius:10px;border:0;margin:6px 0 0;padding:4px 10px 4px 6px}
+.lb small{display:block;font-weight:400;font-size:13px;color:var(--mute);line-height:1.25}
+.sw{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--pale);border-radius:12px;padding:4px;margin-bottom:8px}
+.sw button{min-height:44px;border:0;border-radius:9px;background:none;color:var(--ink);font:20px "Bebas Neue",Impact,sans-serif;cursor:pointer}
+.sw button[aria-pressed=true]{background:var(--blue);color:#fff}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;text-align:center;font-size:13px;margin-bottom:10px}
+.days i{display:block;background:var(--cyan);border-radius:4px 4px 0 0;margin:2px auto 4px;width:70%}.days .n{font-size:20px}
+.kc li,.tm li{display:grid;grid-template-columns:92px 1fr 56px;gap:10px;align-items:center;padding:5px 0}
+.kc .bar,.tm .bar{margin:0}.kc .n,.tm .n{font-size:22px}.kc li>:last-child,.tm li>:last-child{text-align:right}
+.chain{display:flex;align-items:center;margin:4px 0 8px}
+.chain b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--purple);color:#fff;display:grid;place-items:center;font:18px/1 "Bebas Neue",Impact,sans-serif;padding-top:2px}.chain i{flex:1;height:3px;background:var(--purple)}
+.wins li{padding:10px 0;border-bottom:1px solid var(--line)}
+h3{font-size:22px;margin:12px 0 6px}
+footer{background:var(--frame);color:#fff;font-size:14px}footer h2{background:none;padding:0;color:#fff}footer li{margin-bottom:6px}
+</style></head><body>
+<div class="soon">COMING SOON: sample names, numbers</div>
+<div class="top"><div class="in">
+<header><img src="wlcw.png" alt="Weight Loss Coaching Works logo"><div><h1>CLUB SCOREBOARD</h1><p id="who"></p></div></header><button id="back" hidden></button><nav id="vw" aria-label="Which team"><button id="v-own" data-v="own">OWN TEAM</button><button id="v-sc" data-v="sc">SUPER COACHES</button><button id="v-whole" data-v="whole">WHOLE TEAM</button><button id="v-all" data-v="all">ALL WLCW</button></nav>
+<div class="hero"><p id="hl"></p><div class="n" id="kg"></div><div class="bus" id="bus" role="img"></div><small id="cap"></small></div>
+</div></div>
+<div class="in" id="coaches"><section><h2>SUPER COACHES IN THIS TEAM</h2><p class="s" id="scp"></p><div class="sw" id="so"><button id="s-on" data-s="on">ON TIME</button><button id="s-st" data-s="st">STEPS</button><button id="s-pif" data-s="pif">PAY IT FWD</button></div><div id="cards"></div></section></div>
+<main class="in" id="app">
+<section><h2>WALK AROUND THE WORLD</h2>
+<div class="two"><b id="lap"></b><b id="lpc"></b></div><div class="bar"><i id="lb"></i></div>
+<p class="s" id="lp"></p>
+<h3>Average steps per person, last 7 days</h3><div class="days" id="days"></div></section>
+<section><h2>STEP LEADERS</h2><p class="s">Average steps a day this cycle.</p><ol class="lb" id="steps"></ol></section>
+<section><h2>PAY IT FORWARD</h2><p class="s">People who joined because a member shared it with them. A couple counts as one.</p>
+<div class="sw" id="sw"><button id="p-cycle" data-p="cycle">THIS CYCLE</button><button id="p-year" data-p="year">THIS YEAR</button><button id="p-all" data-p="all">ALL TIME</button></div>
+<div class="t"><div class="n" id="ptot"></div><small id="plab"></small></div><ol class="lb" id="pif" aria-live="polite"></ol>
+<h3 id="ch"></h3><div class="chain" id="chain"></div><p class="s">One person told a friend, who told a friend, and so on.</p></section>
+<section><h2>MILESTONE CLUBS</h2><p class="s">How many members have reached each club. Counts only, never names or weights.</p><ul class="kc" id="kc"></ul></section>
+<section><h2>THIS CYCLE</h2><div class="g" id="tiles"></div></section>
+<section id="tsec"><h2>TEAMS ON TIME</h2><p class="s">Check-ins sent before 8 am. A percentage, so a team of 6 can beat a team of 60.</p><ul class="tm" id="tm"></ul></section>
+<section><h2>WINS THIS WEEK</h2><ul class="wins" id="wins"></ul></section>
+</main>
+<footer><div class="in"><h2>HOW WE COUNT</h2><ul><li>Numbers come from daily check-ins and club records.</li><li>Leaders show as a first name and initial. Want to stay off the boards? Opt out any time and you still count in the totals.</li><li>Nobody's weight is ever shown. It only adds to team totals and club counts, and teams under 10 people don't show a weight total.</li><li>Super coaches see their own team and the super coaches in it. Members see ALL WLCW only.</li></ul><b>No one gets left behind.</b></div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),f=n=>Math.round(n).toLocaleString('en-AU');
+// Sample teams. Every total on the page is added up from these.
+// people: [name, average steps a day, joined through them this cycle, this year, all time, is this the viewer]
+const T={
+pat:{nm:'Pat and Lee M.',kids:['robin','ari'],n:38,kg:3000,st:9400,on:91,ft:334,sl:7.3,bk:29,sk:17,pif:[6,58,610],ch:5,cl:[76,32,11,4,2],win:'<b>Marcus T.</b> sent 42 check-ins on time out of 42.',pp:[['Marcus T.',15180,2,8,31],['Leanne W.',14870,1,9,66],['Kiri H.',13100,0,6,28],['Dan O.',12650,1,4,19],['Sue-Ann B.',11980,0,5,22],['You',11240,2,7,41,1]]},
+robin:{nm:'Robin T.',kids:['casey','morgan'],n:52,kg:4500,st:9100,on:88,ft:340,sl:7.2,bk:41,sk:21,pif:[8,74,820],ch:7,cl:[115,48,16,6,3],win:'<b>Jo B.</b> walked 21,300 steps in one day.',pp:[['Priya R.',16420,2,6,38],['Jo B.',13550,1,10,52],['Hemi K.',13960,3,19,84],['Wendy L.',12200,0,5,33],['Ross A.',10900,1,3,17]]},
+ari:{nm:'Ari K.',kids:[],n:31,kg:3000,st:9800,on:94,ft:327,sl:7.4,bk:24,sk:15,pif:[4,37,410],ch:4,cl:[76,33,11,4,1],win:'<b>Rosa M.</b> finished a third book this cycle.',pp:[['Rosa M.',13720,1,14,128],['Noel C.',13400,1,4,21],['Tess V.',12880,0,3,18],['Omar D.',11500,2,5,26],['Gwen S.',10750,0,2,14]]},
+casey:{nm:'Casey D.',kids:[],n:24,kg:1500,st:8700,on:85,ft:347,sl:7.0,bk:19,sk:9,pif:[3,25,260],ch:3,cl:[38,16,6,2,1],win:'<b>Dave and Kim S.</b> brought a neighbour along.',pp:[['Dave and Kim S.',12050,3,11,45],['Nina F.',11900,0,4,20],['Al G.',11020,0,2,12],['Bev R.',10100,0,1,9],['Troy N.',9800,0,1,7]]},
+morgan:{nm:'Morgan P.',kids:[],n:17,kg:1500,st:8200,on:79,ft:352,sl:6.9,bk:12,sk:5,pif:[2,16,150],ch:3,cl:[36,15,5,2,0],win:'<b>Ivy C.</b> hit a first 7-day streak.',pp:[['Ivy C.',11400,1,3,15],['Len T.',10800,0,2,11],['Fay M.',10200,1,4,16],['Gus H.',9500,0,1,8],['Mia J.',9100,0,1,5]]},
+rest:{nm:'',kids:[],n:250,kg:70500,st:8860,on:85,ft:344,sl:7.2,bk:193,sk:97,pif:[15,202,4000],ch:9,cl:[1799,766,261,102,41],win:'<b>Tama P.</b> shared a story that brought in two friends.',pp:[['Tama P.',14200,1,10,97],['Carol and Ian F.',13050,2,9,71],['Mei L.',12900,1,8,58],['Joel S.',12400,1,6,44],['Pam W.',11700,0,7,49]]}};
+const CO=['#38B2E6','#76479C','#E26B77','#EB7D34','#E8BC20','#308484','#B8D4DA'];
+const bus=c=>`<svg viewBox="0 0 80 62"><rect x="2" y="3" width="76" height="50" rx="7" fill="${c}"/><path d="M8 9h64v13H8zM8 29h48v12H8z" fill="#fff"/><path d="M60 29h13v24H60z" fill="#334452"/><path d="M24 9v13M40 9v13M56 9v13M24 29v12M40 29v12" stroke="${c}" stroke-width="3"/><circle cx="20" cy="53" r="7" fill="#000"/><circle cx="50" cy="53" r="7" fill="#000"/><circle cx="20" cy="53" r="3" fill="#fff"/><circle cx="50" cy="53" r="3" fill="#fff"/></svg>`;
+const car=c=>`<svg viewBox="0 0 80 44"><path d="M4 34V22q0-4 5-5l10-2 9-10q2-2 5-2h18q4 0 6 3l8 10 8 2q4 1 4 5v11z" fill="${c}"/><path d="M26 15l7-8h7v8zM44 7h8l6 8H44z" fill="#fff"/><circle cx="20" cy="34" r="8" fill="#000"/><circle cx="60" cy="34" r="8" fill="#000"/><circle cx="20" cy="34" r="3" fill="#fff"/><circle cx="60" cy="34" r="3" fill="#fff"/></svg>`;
+const under=k=>T[k].kids.flatMap(c=>[c,...under(c)]);
+const sum=(a,g)=>a.reduce((t,k)=>t+g(T[k]),0),avg=(a,g)=>sum(a,x=>g(x)*x.n)/sum(a,x=>x.n);
+let who='pat',view='own',per='cycle',sort='on',keys=[];
+const board=i=>{const all=keys.flatMap(k=>T[k].pp).sort((a,b)=>b[i]-a[i]);
+ const row=(p,j)=>`<li class="${p[5]?'me':j?'':'one'}"><span class="n">${j+1}</span><span>${p[0]}</span><span class="n">${f(p[i])}</span></li>`;
+ const m=all.findIndex(p=>p[5]);return all.slice(0,5).filter(p=>p[i]).map(row).join('')+(m>4?row(all[m],m):'')};
+const press=(id,a,v)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset[a]===v));
+const bars=(r,c,u)=>r.map(([k,v,w])=>`<li><span class="n">${k}</span><div class="bar"><i style="width:${w}%;background:${c}"></i></div><span class="n">${f(v)}${u}</span></li>`).join('');
+const pif=()=>{const j={cycle:0,year:1,all:2}[per];press('sw','p',per);$('ptot').textContent=f(sum(keys,x=>x.pif[j]));$('plab').textContent=['people joined this cycle','people joined this year','people joined since we began counting'][j];$('pif').innerHTML=board(j+2)};
+const cards=()=>{press('so','s',sort);const a=under(who),g={on:k=>T[k].on,st:k=>T[k].st,pif:k=>T[k].pif[0]}[sort];
+ $('so').hidden=!a.length;$('scp').textContent=a.length?'Tap a name to open their scoreboard.':'No super coaches in this team yet. This fills as coaches step up.';
+ $('cards').innerHTML=a.sort((x,y)=>g(y)-g(x)).map(k=>`<button class="sc" id="c-${k}" data-k="${k}"><b>${T[k].nm}<span>OPEN</span></b><div><span><i>${T[k].n}</i>people</span><span><i>${T[k].on}%</i>on time</span><span><i>${(T[k].st/1000).toFixed(1)}K</i>steps</span><span><i>${T[k].pif[0]}</i>joined</span></div></button>`).join('')};
+const draw=()=>{
+ const me=T[who];keys=view==='own'?[who]:view==='all'?Object.keys(T):view==='sc'?under(who):[who,...under(who)];
+ press('vw','v',view);$('back').hidden=who==='pat';$('back').textContent='\u2190 BACK TO '+T.pat.nm.toUpperCase();
+ $('who').textContent=view==='all'?'All of us, together':me.nm+(view==='own'?', own team':view==='sc'?', super coaches':', whole team');
+ $('app').hidden=view==='sc';$('coaches').hidden=view!=='sc';cards();
+ document.querySelector('.hero').hidden=!keys.length;if(!keys.length)return;
+ const n=sum(keys,x=>x.n),kg=sum(keys,x=>x.kg),big=kg>=24000,q=Math.round(kg/(big?12000:1500));
+ $('hl').textContent=view==='all'?'Together we have lost':'This team has lost';$('kg').textContent=f(kg)+' KG';
+ $('bus').innerHTML=Array.from({length:q},(_,i)=>(big?bus:car)(CO[i%7])).join('');
+ const w=big?'double-decker bus':'family car',pl=q===1?w:big?w+'es':w+'s';
+ $('bus').setAttribute('aria-label',q+' '+pl);$('cap').textContent=`That's ${q} ${pl}, at about ${big?'12':'1.5'} tonnes each. ${n} people on this cycle.`;
+ if(view==='sc')return;
+ const st=avg(keys,x=>x.st),steps=n*28*st,km=steps*.0007,lap=km/40075;
+ $('lap').textContent='Lap '+(Math.floor(lap)+1)+' of the planet';const pc=Math.floor(lap%1*100);$('lpc').textContent=pc+'%';$('lb').style.width=pc+'%';
+ $('lp').textContent=`${(steps/1e6).toFixed(1)} million steps this cycle, about ${f(Math.round(km/100)*100)} km. One lap is 40,075 km.`;
+ $('days').innerHTML=[['Mon',9100],['Tue',9400],['Wed',8600],['Thu',9300],['Fri',8200],['Sat',10700],['Sun',7700]].map(([d,b])=>{const v=b*st/9000;return `<div><span class="n">${(v/1000).toFixed(1)}K</span><i style="height:${v/100}px"></i>${d}</div>`}).join('');
+ $('steps').innerHTML=board(1);pif();
+ const c=Math.max(...keys.map(k=>T[k].ch));$('ch').textContent='Longest chain: '+c+' people';$('chain').innerHTML=Array.from({length:c},(_,i)=>`<b>${i+1}</b>`).join('<i></i>');
+ const cl=[0,1,2,3,4].map(i=>sum(keys,x=>x.cl[i]));$('kc').innerHTML=bars(['10 KG','20 KG','30 KG','40 KG','50 KG +'].map((k,i)=>[k,cl[i],cl[i]/cl[0]*100]),'var(--cyan)','');
+ const ft=Math.round(avg(keys,x=>x.ft));
+ $('tiles').innerHTML=[[Math.floor(ft/60)+':'+String(ft%60).padStart(2,'0')+' AM','average feet on the floor'],[Math.round(avg(keys,x=>x.on))+'%','check-ins sent on time'],[f(Math.round(n*28*2.4/100)*100)+' L','water drunk'],[avg(keys,x=>x.sl).toFixed(1)+' H','average sleep'],[f(sum(keys,x=>x.bk)),'books finished'],[f(sum(keys,x=>x.sk)),'people on a 7-day streak']].map(([a,b])=>`<div class="t"><div class="n">${a}</div><small>${b}</small></div>`).join('');
+ const tm=keys.filter(k=>k!=='rest').map(k=>[T[k].nm.split(' ')[0],T[k].on]);if(view==='all')tm.push(['Sam',96],['Toni',90]);
+ $('tsec').hidden=tm.length<2;$('tm').innerHTML=bars(tm.sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>[k,v,v]),'var(--green)','%');
+ $('wins').innerHTML=keys.map(k=>`<li>${T[k].win}</li>`).join('');
+};
+const on=(id,h)=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(b)h(b.dataset)});
+on('vw',d=>{view=d.v;draw()});on('sw',d=>{per=d.p;pif()});on('so',d=>{sort=d.s;cards()});
+on('cards',d=>{who=d.k;view='own';draw();scrollTo(0,0)});
+$('back').addEventListener('click',()=>{who='pat';view='sc';draw();scrollTo(0,0)});
+draw();
+}
+</script></body></html>
