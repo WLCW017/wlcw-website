@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Film my video goal</title>
+<!-- The filming screen for the RAW calculator's video goal page. It holds no client details: the words are handed over by the calculator tab
+     that opened it, stay on this phone, and are gone when the tab closes. The video never leaves the phone unless the person shares it.
+     Google's own pages block the camera, which is why this one screen lives here. -->
+<link rel="icon" type="image/png" href="../favicon-32.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#38B2E6;--blue:#237BA8;--steel:#496175;--dark:#334452;--sky:#B8D4DA;--pale:#E3EEF0;--green:#308484;--pink:#E26B77}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--dark);color-scheme:light;font:500 16px/1.5 Montserrat,Arial,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+h1,h2,h3,.big{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;letter-spacing:.5px}
+h1{font-size:46px;color:var(--blue)}
+h2{font-size:30px}
+button,.btn{font:400 26px/1 "Bebas Neue",Impact,sans-serif;letter-spacing:.8px;border:0;border-radius:14px;min-height:58px;padding:12px 18px;width:100%;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center}
+a.btn{text-decoration:none}
+.main{background:var(--blue);color:#fff}
+.side{background:#fff;color:var(--blue);box-shadow:inset 0 0 0 2px var(--sky)}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.bar{background:#fff;border-top:7px solid var(--cyan);border-bottom:1px solid var(--sky);padding:12px;text-align:center}
+.bar a{display:block;width:max-content;margin:auto}
+.bar img{height:58px;display:block;margin:auto}
+.demo{background:var(--steel);color:#fff;font-size:14px;text-align:center;padding:8px 16px}
+.wrap{max-width:560px;margin:auto;padding:26px 16px 40px}
+.top{text-align:center;margin-bottom:22px}
+.top p{margin:8px auto 0;max-width:30em}
+.card{background:var(--pale);border-radius:18px;padding:20px 16px 12px;margin-bottom:14px;text-align:center}
+.card p{margin:0 0 6px;font-weight:700;font-size:19px;line-height:1.4;color:#000;overflow-wrap:anywhere}
+.card .date{font:400 38px/1.1 "Bebas Neue",Impact,sans-serif;color:var(--blue);margin:4px 0 8px}
+.card .own{font-weight:600;border-bottom:2px dotted var(--steel);padding:8px 0;margin:0}
+.card img{width:92px;margin:10px auto 6px;display:block}
+.key{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font:400 17px/1 "Bebas Neue";margin:10px 0 4px}
+.F{color:var(--cyan)}.M{color:var(--blue)}.W{color:var(--steel)}
+.names{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px;margin-bottom:8px}
+.names .own{font-size:16px;line-height:1.25}
+.edit{background:none;color:var(--blue);font:600 15px/1 Montserrat,Arial;letter-spacing:0;min-height:44px;padding:0;text-decoration:underline;width:auto;margin:4px auto 0}
+.form{text-align:left;background:#fff;border-radius:12px;padding:14px;margin-top:8px}
+.form label{display:block;font-weight:600;font-size:15px;margin-bottom:12px}
+.form input,.form textarea,.form select{display:block;width:100%;font:500 16px/1.4 Montserrat,Arial;color:#000;border:2px solid var(--sky);border-radius:10px;padding:10px;margin-top:4px;background:#fff;min-height:46px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 122px;gap:8px}
+.note a{color:var(--blue)}
+.note{font-size:14px;margin:0 0 12px}
+.tips{list-style:none;margin:22px 0;padding:0;display:grid;gap:10px}
+.tips li{display:flex;gap:12px;align-items:center;font-weight:600}
+.tips svg{width:40px;height:40px;flex:none}
+.go{display:grid;gap:10px}
+footer{text-align:center;font-size:14px;color:var(--steel);padding:0 16px 30px}
+/* filming */
+#film{position:fixed;inset:0;background:#1D272F;color:#fff;display:flex;flex-direction:column;z-index:5}
+#cam{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.words{position:relative;margin:10px;border-radius:16px;background:rgba(29,39,47,.8);padding:12px 14px 14px;max-height:56%;overflow-y:auto;text-align:center}
+.words p{margin:0 0 .3em;font-weight:700;font-size:var(--fs,23px);line-height:1.32;overflow-wrap:anywhere}
+.words .date{color:#fff}
+.card p,.words p,.top p,.say,.demo{text-wrap:balance}
+.wtop{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.dots{display:flex;gap:6px}.dots i{width:26px;height:6px;border-radius:3px;background:rgba(255,255,255,.35)}.dots i.on{background:var(--cyan)}
+.sm{width:44px;min-height:44px;padding:0;background:rgba(255,255,255,.16);color:#fff;font:700 16px/1 Montserrat,Arial;border-radius:10px}
+.sm.x{font-size:22px}.sz{display:flex;gap:6px}
+.pad{flex:1}
+#count{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 190px/1 "Bebas Neue",Impact;color:#fff;pointer-events:none;text-shadow:0 4px 20px #1D272F}
+.ctl{position:relative;padding:12px 14px 20px;background:rgba(29,39,47,.8);display:grid;gap:10px}
+.live{display:flex;gap:8px;justify-content:center;align-items:center;font-weight:700}
+.live i{width:12px;height:12px;border-radius:50%;background:var(--pink)}
+.rec{background:#fff;color:var(--blue)}
+.row{display:grid;grid-template-columns:1fr 2fr;gap:10px}
+.ghost{background:rgba(255,255,255,.16);color:#fff}
+.say{margin:0;text-align:center;font-size:15px}
+#play{width:100%;max-height:62vh;background:#1D272F;border-radius:18px;display:block;margin-bottom:16px}
+.tick{width:110px;margin:10px auto 14px;display:block}
+.list{background:var(--pale);border-radius:18px;padding:18px;margin:20px 0}
+.list p{margin:0 0 8px}.list p:last-child{margin:0}
+.bar button{width:auto;min-height:0;padding:0;border-radius:0;background:none;margin:auto}
+.ctl{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.words{margin-top:calc(10px + env(safe-area-inset-top))}
+</style>
+</head>
+<body>
+<div id="page">
+  <div class="bar"><button id="home" aria-label="RAW Solutions. Tap to refresh."><img src="../assets/raw-solutions-logo-640.png" alt=""></button></div>
+  <main class="wrap" id="s-wait"><div class="top"><h1 id="waitH">Getting your words…</h1><p id="waitP" hidden>Open this page from your calculator. Tap <b>I'm ready to film</b> there, and your words come with you.</p></div></main>
+  <main class="wrap" id="s-script" hidden>
+    <div class="top"><h1 id="hi"></h1><p>Your words will sit on the screen while you film. They won't be in the video.</p></div>
+    <ul class="tips">
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="11" y="3" width="18" height="34" rx="4" fill="#496175"/><rect x="13.5" y="7" width="13" height="24" fill="#B8D4DA"/><circle cx="20" cy="16" r="3.5" fill="#496175"/><path d="M14 27a6 6 0 0 1 12 0z" fill="#496175"/></svg>Hold your phone upright, at eye level.</li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="3" fill="#B8D4DA"/><path d="M20 5v30M5 20h30" stroke="#496175" stroke-width="3"/><circle cx="28" cy="12" r="5" fill="#E8BC20"/></svg>Face a window, so the light is on you.</li>
+      <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 15h8l10-8v26l-10-8H5z" fill="#496175"/><path d="M28 15l8 10M36 15l-8 10" stroke="#237BA8" stroke-width="3" stroke-linecap="round"/></svg>Find a quiet spot. One take is plenty.</li>
+    </ul>
+    <div class="go"><button class="main" id="toFilm">Open my camera</button><button class="side" id="toWords">Back to change my words</button></div>
+    <p class="say" id="backMsg" role="status" style="margin-top:12px"></p>
+  </main>
+  <main class="wrap" id="s-watch" hidden>
+    <div class="top"><h1>Watch it back</h1><p>It doesn't have to be perfect. It has to be you.</p></div>
+    <video id="play" controls playsinline></video>
+    <div class="go">
+      <button class="main" id="keep">Keep this one</button>
+      <button class="side" id="again">Film it again</button>
+      <button class="side" id="save">Save or share my video</button>
+    </div>
+    <p id="saveMsg" class="say" role="status" style="margin-top:12px"></p>
+  </main>
+
+  <main class="wrap" id="s-done" hidden>
+    <div class="top">
+      <svg class="tick" viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="36" fill="#308484"/><path d="M21 37.5l10.5 10.5L52 26.5" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h1 id="doneH"></h1>
+      <p>You said it out loud. That takes guts.</p>
+    </div>
+    <div class="list"><h2 style="color:var(--blue);margin-bottom:8px">What happens next</h2>
+      <p>Save it to your phone if you haven't yet. This page doesn't keep it.</p>
+      <p>Then send it to your coach.</p>
+      <p>On a tough day, watch it. That's you, backing you.</p></div>
+    <div class="go"><button class="main" id="save2">Save or share my video</button><button class="side" id="restart">Watch it again</button></div>
+    <p id="saveMsg2" class="say" role="status" style="margin-top:12px"></p>
+  </main>
+  <footer>Real food. Real support. Real results.</footer>
+</div>
+
+<div id="film" hidden>
+  <video id="cam" autoplay muted playsinline></video>
+  <div class="words" id="words">
+    <div class="wtop"><button class="sm x" id="close" aria-label="Close">×</button><div class="dots" id="dots"></div>
+      <div class="sz"><button class="sm" id="less" aria-label="Smaller words">A−</button><button class="sm" id="more" aria-label="Bigger words">A+</button></div></div>
+    <div id="line"></div>
+  </div>
+  <div class="pad"></div>
+  <div id="count" hidden aria-live="assertive"></div>
+  <div class="ctl">
+    <p class="say" id="say" role="status"></p>
+    <div class="live" id="live" hidden><i></i><span id="time">0:00</span></div>
+    <button class="rec" id="rec">Start filming</button>
+    <label class="btn rec" id="own" hidden>Film with my phone's camera<input type="file" id="file" accept="video/*" capture="user" hidden></label>
+    <button class="ghost" id="retry" hidden>Try the camera here again</button>
+    <div class="row" id="nav" hidden><button class="ghost" id="back">Back</button><button class="main" id="next">Next</button></div>
+  </div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let D=null,fs=23;
+// ---- the words, handed over by the calculator tab ----
+const KEY='videoGoalWords',GOOGLE=/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/;
+function clean(d){
+ if(!d||d.t!=='videoGoal'||!Array.isArray(d.boxes)||d.boxes.length!==4)return null;
+ return {name:String(d.name||'').slice(0,60),boxes:d.boxes.map(b=>(Array.isArray(b)?b:[]).slice(0,14).map(l=>[String(l&&l[0]||'').slice(0,400),/^(own|date)$/.test(l&&l[1])?l[1]:'']))};
+}
+function take(d){D=d;try{sessionStorage.setItem(KEY,JSON.stringify(Object.assign({t:'videoGoal'},d)))}catch(e){}
+ $('hi').textContent=d.name?'Ready, '+d.name+'?':'Ready?';if(!$('s-wait').hidden)show('script')}
+addEventListener('message',e=>{if(e.source!==window.opener||!GOOGLE.test(e.origin))return;const d=clean(e.data);if(!d)return;const first=!D;if(first)take(d);e.source.postMessage({t:'videoGoalGot'},e.origin)});
+const script=i=>D.boxes[i].map(l=>'<p class="'+l[1]+'">'+esc(l[0])+'</p>').join('');
+function show(s){for(const x of['wait','script','watch','done'])$('s-'+x).hidden=x!==s;scrollTo(0,0)}
+
+// ---- filming ----
+let saved=false,stream=null,recd=null,bits=[],at=0,mode='',t0=0,tick=0,url='',blob=null,run=0;
+const setSay=t=>{$('say').textContent=t;$('say').hidden=!t};
+function line(){
+ $('line').innerHTML=script(at,true);$('dots').innerHTML=[0,1,2,3].map(i=>'<i class="'+(i<=at?'on':'')+'"></i>').join('');
+ $('words').style.setProperty('--fs',fs+'px');$('words').scrollTop=0;
+ $('back').disabled=at===0;$('back').style.opacity=at?1:.4;$('next').textContent=at<3?'Next':mode==='rec'?'Finish':'Done';
+}
+function off(){run++;clearInterval(tick);if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;$('cam').srcObject=null}
+function idle(cam){ $('rec').hidden=!cam;$('own').hidden=$('retry').hidden=cam;$('nav').hidden=cam;$('live').hidden=true;$('count').hidden=true }
+async function openFilm(m){
+ off();const me=run;mode=m;at=0;$('film').hidden=false;$('page').inert=true;$('own').hidden=$('retry').hidden=$('live').hidden=$('count').hidden=true;
+ if(m==='practise'){$('rec').hidden=true;$('nav').hidden=false;setSay('Practice only. Nothing is being filmed.');line();return}
+ $('rec').hidden=true;$('nav').hidden=true;line();setSay('Opening your camera…');
+ try{
+  if(!navigator.mediaDevices||!window.MediaRecorder)throw new Error('none');
+  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:true});
+  if(me!==run){s.getTracks().forEach(t=>t.stop());return}
+  stream=s;$('cam').srcObject=s;idle(true);setSay('Your words stay up here while you film. They won\'t be in the video.');
+ }catch(e){ if(me!==run)return;mode='practise';idle(false);line();setSay("The camera is off for this page. Allow it and try again, or read your words through and film with your phone's own camera.") }
+}
+const mime=()=>['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp8,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t))||'';
+async function start(){
+ const me=run;$('rec').hidden=true;setSay('');$('count').hidden=false;
+ for(let n=3;n;n--){$('count').textContent=n;await new Promise(r=>setTimeout(r,900));if(me!==run)return}
+ $('count').hidden=true;mode='rec';at=0;line();bits=[];
+ const t=mime();
+ try{recd=new MediaRecorder(stream,Object.assign({videoBitsPerSecond:2500000},t?{mimeType:t}:{}));
+ recd.ondataavailable=e=>{if(e.data.size)bits.push(e.data)};
+ recd.onstop=()=>{if(me!==run)return;const b=new Blob(bits,{type:(recd.mimeType||t||'video/mp4').split(';')[0]});finish(b)};
+ recd.start(1000)}catch(e){mode='practise';off();idle(false);line();setSay("Filming didn't start here. Film it with your phone's own camera.");return}
+ t0=Date.now();$('time').textContent='0:00';$('live').hidden=false;$('nav').hidden=false;
+ tick=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$('time').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');if(s>=180)stop()},500);
+}
+function stop(){if(recd&&recd.state!=='inactive')recd.stop()}
+function closeFilm(){off();$('film').hidden=true;$('page').inert=false}
+function finish(b){closeFilm();if(!b.size){setSay('');show('script');return}blob=b;saved=false;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('play').src=url;$('saveMsg').textContent=$('saveMsg2').textContent='';show('watch')}
+
+$('toFilm').onclick=()=>openFilm('film');$('retry').onclick=()=>openFilm('film');
+$('rec').onclick=start;$('close').onclick=()=>{closeFilm();if(recd&&recd.state!=='inactive')recd.stop()};
+$('next').onclick=()=>{if(at<3){at++;line()}else if(mode==='rec')stop();else if(!$('own').hidden)$('file').click();else closeFilm()};
+$('back').onclick=()=>{if(at){at--;line()}};
+$('less').onclick=()=>{fs=Math.max(17,fs-2);line()};$('more').onclick=()=>{fs=Math.min(37,fs+2);line()};
+$('file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)finish(f)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='rec')stop()});
+$('again').onclick=()=>{$('play').pause();show('script');openFilm('film')};
+$('keep').onclick=()=>{$('play').pause();$('doneH').textContent=D.name?'Done, '+D.name+'!':'Done!';show('done')};
+$('restart').onclick=()=>show('watch');
+// Phone: the share sheet saves it to Photos or sends it to a coach. Computer: a normal download.
+async function save(m){
+ const x=/mp4/.test(blob.type)?'mp4':/quicktime/.test(blob.type)?'mov':'webm',f=new File([blob],'My video goal.'+x,{type:blob.type});
+ try{if(navigator.maxTouchPoints>0&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});saved=true;m.textContent='';return}}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=url;a.download=f.name;document.body.append(a);a.click();a.remove();saved=true;m.textContent='Check your downloads for "'+f.name+'".';
+}
+$('save').onclick=()=>save($('saveMsg'));$('save2').onclick=()=>save($('saveMsg2'));
+$('home').onclick=()=>location.reload();
+$('toWords').onclick=()=>{window.close();setTimeout(()=>{$('backMsg').textContent='Close this tab to go back to your script.'},400)};
+addEventListener('beforeunload',e=>{if(blob&&!saved)e.preventDefault()});   // a film that isn't saved yet: ask before leaving
+try{const d=clean(JSON.parse(sessionStorage.getItem(KEY)));if(d)take(d)}catch(e){}
+if(!D){setTimeout(()=>{if(!D){$('waitH').textContent='Start from your calculator';$('waitP').hidden=false}},window.opener?9000:300)}
+}
+</script>
+</body>
+</html>
