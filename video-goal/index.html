@@ -83,6 +83,9 @@ button:disabled{opacity:.6}
 .list p{margin:0 0 8px}.list p:last-child{margin:0}
 .bar button{width:auto;min-height:0;padding:0;border-radius:0;background:none;margin:auto}
 .ctl{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.words{margin-top:calc(10px + env(safe-area-inset-top))}
+#dt{margin:6px 0;text-align:left}#dt h2{color:var(--blue);margin-bottom:8px}
+#dtTxt{display:block;width:100%;font:500 16px/1.4 Montserrat,Arial;color:#000;border:2px solid var(--sky);border-radius:10px;padding:10px;margin:0 0 12px;background:#fff}
+.lnk{background:none;color:var(--blue);font:600 15px/1 Montserrat,Arial;letter-spacing:0;min-height:44px;padding:0;text-decoration:underline;width:auto;margin:8px auto 0}
 </style>
 </head>
 <body>
@@ -122,6 +125,12 @@ button:disabled{opacity:.6}
       <button class="main" id="up">Save it to my folder</button>
       <progress id="upBar" max="1" value="0" aria-label="Saving" hidden></progress>
       <p id="upMsg" class="say" role="status"></p>
+      <div class="list" id="dt" hidden><h2>Send it to my Dream Team</h2>
+        <p id="dtMsg" role="status"></p>
+        <button class="main" id="dtMake">Make my link</button>
+        <div id="dtOn" hidden><textarea id="dtTxt" rows="10" aria-label="Message for my Dream Team"></textarea>
+          <div class="go"><button class="main" id="dtSend">Send my message</button><button class="side" id="dtCopy">Copy my message</button><a class="btn side" id="dtChat" target="_blank" rel="noopener" hidden>Open my Dream Team chat</a></div>
+          <button class="lnk" id="dtOff">Turn the link off</button></div></div>
       <button class="side" id="save2">Show my coach first, or save to my phone</button>
       <button class="side" id="restart">Watch it again</button></div>
     <p id="saveMsg2" class="say" role="status" style="margin-top:12px"></p>
@@ -201,7 +210,7 @@ async function start(){
 }
 function stop(){if(recd&&recd.state!=='inactive')recd.stop()}
 function closeFilm(){off();$('film').hidden=true;$('page').inert=false}
-function finish(b){closeFilm();if(!b.size){setSay('');show('script');return}blob=b;saved=false;$('up').textContent='Save it to my folder';$('upBar').hidden=true;$('upMsg').textContent='Goes to your private WLCW folder. Your coach and our office team can open it.';if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('play').src=url;$('saveMsg').textContent=$('saveMsg2').textContent='';show('watch')}
+function finish(b){closeFilm();if(!b.size){setSay('');show('script');return}blob=b;saved=false;$('up').textContent='Save it to my folder';$('upBar').hidden=$('dt').hidden=true;$('upMsg').textContent='Goes to your private WLCW folder. Your coach and our office team can open it.';if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('play').src=url;$('saveMsg').textContent=$('saveMsg2').textContent='';show('watch')}
 
 $('toFilm').onclick=()=>openFilm('film');$('retry').onclick=()=>openFilm('film');
 $('rec').onclick=start;$('close').onclick=()=>{closeFilm();if(recd&&recd.state!=='inactive')recd.stop()};
@@ -239,9 +248,23 @@ async function folder(){
   else break;
  }
  busy=false;$('up').disabled=false;
- if(r.done){bar(1);kept=b;if(b===blob)saved=true;$('up').textContent='Saved to my folder ✓';say(r.own===null?"It's safe in a private WLCW folder. Only our office can open it.":r.own===false?"It's safe in a private WLCW folder. It moves into your own folder when your coach sets up your guide.":"It's in your private WLCW folder. Your coach and our office team can open it.")}
+ if(r.done){bar(1);kept=b;if(b===blob)saved=true;$('up').textContent='Saved to my folder ✓';if(r.share)dtShow(tk);say(r.own===null?"It's safe in a private WLCW folder. Only our office can open it.":r.own===false?"It's safe in a private WLCW folder. It moves into your own folder when your coach sets up your guide.":"It's in your private WLCW folder. Your coach and our office team can open it.")}
  else{$('upBar').hidden=true;say(WHY[r.reason]||(window.opener&&window.opener.closed?WHY.tab:"It didn't save. Save it to your phone first, then try again."))}
 }
+// ---- a link for the Dream Team: private until the person taps for it ----
+let dtT='';const dtSay=t=>{$('dtMsg').textContent=t},ASK='Want them cheering you on? This makes a link to your video. Anyone with the link can watch it.';
+function dtShow(t){dtT=t;$('dt').hidden=false;$('dtOn').hidden=true;$('dtMake').hidden=false;dtSay(ASK)}
+async function dtSet(on){
+ const t=dtT,b=$(on?'dtMake':'dtOff');b.disabled=true;dtSay(on?'Making your link…':'Turning it off…');const r=await ask({op:'share',ticket:t,on},60000);b.disabled=false;if(t!==dtT)return;
+ if(!r.ok)return dtSay(!window.opener||window.opener.closed?'Your script page was closed, so this can\'t be done here. Ask your coach to do it for you.':r.reason==='ticket'?'This page has been open too long. Ask your coach to do it for you.':'That didn\'t work. Check your internet and try again.');
+ $('dtOn').hidden=!on;$('dtMake').hidden=on;if(!on)return dtSay('The link is off. Your video is private again.');
+ $('dtTxt').value='Hey Dream Team! 👋\n\nHere is my SMART-ER 🎬 video goal!\n\nPlease get behind me on the way to my ULTIMATE GOAL 🏆🎯\n\n'+r.url;
+ const chat=/^https:\/\/(m\.me|(www\.)?messenger\.com|(www\.)?facebook\.com\/messages)\//i.test(r.chat||'')?r.chat:'';$('dtChat').hidden=!chat;if(chat)$('dtChat').href=chat;
+ const sheet=navigator.maxTouchPoints>0&&!!navigator.share;$('dtSend').hidden=!sheet;$('dtCopy').className=sheet?'side':'main';
+ dtSay('Your link is ready. Google can take a few minutes before the video plays.')}
+async function dtCopy(){try{await navigator.clipboard.writeText($('dtTxt').value)}catch(e){$('dtTxt').select();if(!document.execCommand('copy'))return dtSay('Hold your finger on the message to copy it.')}dtSay('Copied ✓ Now paste it in your Dream Team chat.')}
+$('dtMake').onclick=()=>dtSet(true);$('dtOff').onclick=()=>dtSet(false);$('dtCopy').onclick=$('dtChat').onclick=()=>{dtCopy()};
+$('dtSend').onclick=()=>navigator.share({text:$('dtTxt').value}).catch(()=>{});
 $('up').onclick=folder;$('have').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)finish(f)};
 $('home').onclick=()=>location.reload();
 $('toWords').onclick=()=>{window.close();setTimeout(()=>{$('backMsg').textContent='Close this tab to go back to your script.'},400)};
