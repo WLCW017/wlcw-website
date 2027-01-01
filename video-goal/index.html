@@ -76,6 +76,10 @@ footer{text-align:center;font-size:14px;color:var(--steel);padding:0 16px 30px}
 #play{width:100%;max-height:62vh;background:#1D272F;border-radius:18px;display:block;margin-bottom:16px}
 .tick{width:110px;margin:10px auto 14px;display:block}
 .list{background:var(--pale);border-radius:18px;padding:18px;margin:20px 0}
+.have{position:relative;display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:6px;color:var(--blue);font-weight:600;font-size:15px;text-decoration:underline;cursor:pointer}
+.have input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}.have:focus-within{outline:3px solid var(--cyan);border-radius:10px}
+progress{appearance:none;-webkit-appearance:none;width:100%;height:12px;border:0;border-radius:6px;overflow:hidden;background:var(--sky)}progress::-webkit-progress-bar{background:var(--sky)}progress::-webkit-progress-value{background:var(--green)}progress::-moz-progress-bar{background:var(--green)}
+button:disabled{opacity:.6}
 .list p{margin:0 0 8px}.list p:last-child{margin:0}
 .bar button{width:auto;min-height:0;padding:0;border-radius:0;background:none;margin:auto}
 .ctl{padding-bottom:calc(20px + env(safe-area-inset-bottom))}.words{margin-top:calc(10px + env(safe-area-inset-top))}
@@ -94,6 +98,8 @@ footer{text-align:center;font-size:14px;color:var(--steel);padding:0 16px 30px}
     </ul>
     <div class="go"><button class="main" id="toFilm">Open my camera</button><button class="side" id="toWords">Back to update my script</button></div>
     <p class="say" id="backMsg" role="status" style="margin-top:12px"></p>
+    <label class="have">Use a video I've already filmed<input type="file" id="have" accept="video/*"></label>
+    <div class="list"><p><b>Want your coach to check it first?</b> Film it, save it to your phone and send it to them. When they say it's good, come back here and pick it above.</p></div>
   </main>
   <main class="wrap" id="s-watch" hidden>
     <div class="top"><h1>Watch it back</h1><p>It doesn't have to be perfect. It has to be you.</p></div>
@@ -112,11 +118,12 @@ footer{text-align:center;font-size:14px;color:var(--steel);padding:0 16px 30px}
       <h1 id="doneH"></h1>
       <p>You said it out loud. That takes guts.</p>
     </div>
-    <div class="list"><h2 style="color:var(--blue);margin-bottom:8px">What happens next</h2>
-      <p>Save it to your phone if you haven't yet. This page doesn't keep it.</p>
-      <p>Then send it to your coach.</p>
-      <p>On a tough day, watch it. That's you, backing you.</p></div>
-    <div class="go"><button class="main" id="save2">Save or share my video</button><button class="side" id="restart">Watch it again</button></div>
+    <div class="go">
+      <button class="main" id="up">Save it to my folder</button>
+      <progress id="upBar" max="1" value="0" aria-label="Saving" hidden></progress>
+      <p id="upMsg" class="say" role="status"></p>
+      <button class="side" id="save2">Show my coach first, or save to my phone</button>
+      <button class="side" id="restart">Watch it again</button></div>
     <p id="saveMsg2" class="say" role="status" style="margin-top:12px"></p>
   </main>
   <footer>Real food. Real support. Real results.</footer>
@@ -145,7 +152,7 @@ footer{text-align:center;font-size:14px;color:var(--steel);padding:0 16px 30px}
 {
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let D=null,fs=23;
+let D=null,fs=23,at0='';try{at0=sessionStorage.getItem('videoGoalAt')||''}catch(e){}
 // ---- the words, handed over by the calculator tab ----
 const KEY='videoGoalWords',GOOGLE=/^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/;
 function clean(d){
@@ -154,7 +161,7 @@ function clean(d){
 }
 function take(d){D=d;try{sessionStorage.setItem(KEY,JSON.stringify(Object.assign({t:'videoGoal'},d)))}catch(e){}
  $('hi').textContent=d.name?'Ready, '+d.name+'?':'Ready?';if(!$('s-wait').hidden)show('script')}
-addEventListener('message',e=>{if(e.source!==window.opener||!GOOGLE.test(e.origin))return;const d=clean(e.data);if(!d)return;const first=!D;if(first)take(d);e.source.postMessage({t:'videoGoalGot'},e.origin)});
+addEventListener('message',e=>{if(e.source!==window.opener||!GOOGLE.test(e.origin))return;const d=clean(e.data);if(!d)return;const first=!D;if(first)take(d);at0=e.origin;try{sessionStorage.setItem('videoGoalAt',at0)}catch(x){}e.source.postMessage({t:'videoGoalGot'},e.origin)});
 const script=i=>D.boxes[i].map(l=>'<p class="'+l[1]+'">'+esc(l[0])+'</p>').join('');
 function show(s){for(const x of['wait','script','watch','done'])$('s-'+x).hidden=x!==s;scrollTo(0,0)}
 
@@ -194,7 +201,7 @@ async function start(){
 }
 function stop(){if(recd&&recd.state!=='inactive')recd.stop()}
 function closeFilm(){off();$('film').hidden=true;$('page').inert=false}
-function finish(b){closeFilm();if(!b.size){setSay('');show('script');return}blob=b;saved=false;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('play').src=url;$('saveMsg').textContent=$('saveMsg2').textContent='';show('watch')}
+function finish(b){closeFilm();if(!b.size){setSay('');show('script');return}blob=b;saved=false;$('up').textContent='Save it to my folder';$('upBar').hidden=true;$('upMsg').textContent='Goes to your private WLCW folder. Your coach and our office team can open it.';if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('play').src=url;$('saveMsg').textContent=$('saveMsg2').textContent='';show('watch')}
 
 $('toFilm').onclick=()=>openFilm('film');$('retry').onclick=()=>openFilm('film');
 $('rec').onclick=start;$('close').onclick=()=>{closeFilm();if(recd&&recd.state!=='inactive')recd.stop()};
@@ -213,9 +220,32 @@ async function save(m){
  const a=document.createElement('a');a.href=url;a.download=f.name;document.body.append(a);a.click();a.remove();saved=true;m.textContent='Check your downloads for "'+f.name+'".';
 }
 $('save').onclick=()=>save($('saveMsg'));$('save2').onclick=()=>save($('saveMsg2'));
+// ---- save it to the client's own folder: the calculator tab does the saving, piece by piece ----
+let num=0,busy=false,kept=null;const wait={},PIECE=3145728;
+addEventListener('message',e=>{const d=e.data;if(e.source===window.opener&&e.origin===at0&&d&&d.t==='videoGoalFile'&&wait[d.n]){wait[d.n](d.r);delete wait[d.n]}});
+const ask=(m,ms)=>new Promise(ok=>{const n=++num,t=setTimeout(()=>{delete wait[n];ok({ok:false,reason:'quiet'})},ms);wait[n]=r=>{clearTimeout(t);ok(r||{ok:false,reason:'again'})};
+ try{window.opener.postMessage(Object.assign({t:'videoGoalFile',n},m),at0,m.buf?[m.buf]:[])}catch(e){wait[n]({ok:false,reason:'tab'});delete wait[n]}});
+const WHY={demo:'This is a practice run, so nothing is saved. Save it to your phone instead.',big:'This video is too big to send from here. Save it to your phone and send it to your coach.',type:"This kind of video can't be saved here. Save it to your phone and send it to your coach.",many:"You've saved a lot of videos today. Try again tomorrow.",link:'Your link has changed. Ask your coach for a new one.',
+ tab:"Your script page was closed. Save the video to your phone first. Then open your script again, tap I'm ready to film, and pick \"Use a video I've already filmed\"."};
+async function folder(){
+ if(busy||!blob)return;if(kept===blob){$('upMsg').textContent='Already saved to your folder ✓';return}
+ const b=blob,type=(b.type||'video/mp4').split(';')[0];busy=true;$('up').disabled=true;const say=t=>$('upMsg').textContent=t,bar=p=>{$('upBar').hidden=false;$('upBar').value=p};
+ say('Saving. Keep this page open…');bar(0);
+ let r=!window.opener||window.opener.closed||!at0?{ok:false,reason:'tab'}:await ask({op:'start',size:b.size,type},60000),tk=r.ticket,miss=0;
+ while(r&&!r.done){
+  if(r.ok){const from=r.next;bar(from/b.size);if(r.at!==undefined&&from<=r.at)miss++;if(miss>4)break;
+   const buf=await b.slice(from,from+PIECE).arrayBuffer();r=Object.assign({},await ask({op:'piece',ticket:tk,at:from,buf},120000),{at:from});if(r.ok&&r.next>from)miss=0}
+  else if(tk&&(r.reason==='again'||r.reason==='quiet')&&++miss<5&&!window.opener.closed){say('The internet dropped out. Trying again…');await new Promise(s=>setTimeout(s,2500*miss));r=await ask({op:'piece',ticket:tk,at:0},60000)}
+  else break;
+ }
+ busy=false;$('up').disabled=false;
+ if(r.done){bar(1);kept=b;if(b===blob)saved=true;$('up').textContent='Saved to my folder ✓';say("It's in your private WLCW folder. Your coach and our office team can open it.")}
+ else{$('upBar').hidden=true;say(WHY[r.reason]||(window.opener&&window.opener.closed?WHY.tab:"It didn't save. Save it to your phone first, then try again."))}
+}
+$('up').onclick=folder;$('have').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)finish(f)};
 $('home').onclick=()=>location.reload();
 $('toWords').onclick=()=>{window.close();setTimeout(()=>{$('backMsg').textContent='Close this tab to go back to your script.'},400)};
-addEventListener('beforeunload',e=>{if(blob&&!saved)e.preventDefault()});   // a film that isn't saved yet: ask before leaving
+addEventListener('beforeunload',e=>{if(busy||blob&&!saved)e.preventDefault()});   // a film that isn't saved yet: ask before leaving
 try{const d=clean(JSON.parse(sessionStorage.getItem(KEY)));if(d)take(d)}catch(e){}
 if(!D){setTimeout(()=>{if(!D){$('waitH').textContent='Start from your calculator';$('waitP').hidden=false}},window.opener?9000:300)}
 }
