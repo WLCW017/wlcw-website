@@ -230,7 +230,7 @@ const WHY={demo:'This is a practice run, so nothing is saved. Save it to your ph
 async function folder(){
  if(busy||!blob)return;if(kept===blob){$('upMsg').textContent='Already saved to your folder ✓';return}
  const b=blob,type=(b.type||'video/mp4').split(';')[0];busy=true;$('up').disabled=true;const say=t=>$('upMsg').textContent=t,bar=p=>{$('upBar').hidden=false;$('upBar').value=p};
- say('Saving. Keep this page open…');bar(0);
+ say('Saving. It takes about a minute. Keep this page open…');bar(0);
  let r=!window.opener||window.opener.closed||!at0?{ok:false,reason:'tab'}:await ask({op:'start',size:b.size,type},60000),tk=r.ticket,miss=0;
  while(r&&!r.done){
   if(r.ok){const from=r.next;bar(from/b.size);if(r.at!==undefined&&from<=r.at)miss++;if(miss>4)break;
@@ -239,7 +239,7 @@ async function folder(){
   else break;
  }
  busy=false;$('up').disabled=false;
- if(r.done){bar(1);kept=b;if(b===blob)saved=true;$('up').textContent='Saved to my folder ✓';say("It's in your private WLCW folder. Your coach and our office team can open it.")}
+ if(r.done){bar(1);kept=b;if(b===blob)saved=true;$('up').textContent='Saved to my folder ✓';say(r.own===false?"It's safe in a private WLCW folder. It moves into your own folder when your coach sets up your guide.":"It's in your private WLCW folder. Your coach and our office team can open it.")}
  else{$('upBar').hidden=true;say(WHY[r.reason]||(window.opener&&window.opener.closed?WHY.tab:"It didn't save. Save it to your phone first, then try again."))}
 }
 $('up').onclick=folder;$('have').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)finish(f)};
