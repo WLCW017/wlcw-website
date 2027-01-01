@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Film my video goal</title>
+<title>Film my SMART-ER video goal</title>
 <!-- The filming screen for the RAW calculator's video goal page. It holds no client details: the words are handed over by the calculator tab
      that opened it, stay on this phone, and are gone when the tab closes. The video never leaves the phone unless the person shares it.
      Google's own pages block the camera, which is why this one screen lives here. -->
@@ -92,7 +92,7 @@ footer{text-align:center;font-size:14px;color:var(--steel);padding:0 16px 30px}
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="5" width="30" height="30" rx="3" fill="#B8D4DA"/><path d="M20 5v30M5 20h30" stroke="#496175" stroke-width="3"/><circle cx="28" cy="12" r="5" fill="#E8BC20"/></svg>Face a window, so the light is on you.</li>
       <li><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 15h8l10-8v26l-10-8H5z" fill="#496175"/><path d="M28 15l8 10M36 15l-8 10" stroke="#237BA8" stroke-width="3" stroke-linecap="round"/></svg>Find a quiet spot. One take is plenty.</li>
     </ul>
-    <div class="go"><button class="main" id="toFilm">Open my camera</button><button class="side" id="toWords">Back to change my words</button></div>
+    <div class="go"><button class="main" id="toFilm">Open my camera</button><button class="side" id="toWords">Back to update my script</button></div>
     <p class="say" id="backMsg" role="status" style="margin-top:12px"></p>
   </main>
   <main class="wrap" id="s-watch" hidden>
@@ -208,7 +208,7 @@ $('keep').onclick=()=>{$('play').pause();$('doneH').textContent=D.name?'Done, '+
 $('restart').onclick=()=>show('watch');
 // Phone: the share sheet saves it to Photos or sends it to a coach. Computer: a normal download.
 async function save(m){
- const x=/mp4/.test(blob.type)?'mp4':/quicktime/.test(blob.type)?'mov':'webm',f=new File([blob],'My video goal.'+x,{type:blob.type});
+ const x=/mp4/.test(blob.type)?'mp4':/quicktime/.test(blob.type)?'mov':'webm',f=new File([blob],'My SMART-ER video goal.'+x,{type:blob.type});
  try{if(navigator.maxTouchPoints>0&&navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f]});saved=true;m.textContent='';return}}catch(e){if(e.name==='AbortError')return}
  const a=document.createElement('a');a.href=url;a.download=f.name;document.body.append(a);a.click();a.remove();saved=true;m.textContent='Check your downloads for "'+f.name+'".';
 }
