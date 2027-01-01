@@ -239,7 +239,7 @@ async function folder(){
   else break;
  }
  busy=false;$('up').disabled=false;
- if(r.done){bar(1);kept=b;if(b===blob)saved=true;$('up').textContent='Saved to my folder ✓';say(r.own===false?"It's safe in a private WLCW folder. It moves into your own folder when your coach sets up your guide.":"It's in your private WLCW folder. Your coach and our office team can open it.")}
+ if(r.done){bar(1);kept=b;if(b===blob)saved=true;$('up').textContent='Saved to my folder ✓';say(r.own===null?"It's safe in a private WLCW folder. Only our office can open it.":r.own===false?"It's safe in a private WLCW folder. It moves into your own folder when your coach sets up your guide.":"It's in your private WLCW folder. Your coach and our office team can open it.")}
  else{$('upBar').hidden=true;say(WHY[r.reason]||(window.opener&&window.opener.closed?WHY.tab:"It didn't save. Save it to your phone first, then try again."))}
 }
 $('up').onclick=folder;$('have').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)finish(f)};
